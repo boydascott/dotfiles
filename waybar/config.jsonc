@@ -1,0 +1,100 @@
+{
+    "spacing": 18,
+    "margin-top": 10,
+    "margin-left": 20,
+    "margin-right": 20,
+    "layer": "bottom",
+    "modules-left": [
+        "custom/media"
+    ],
+    "modules-center": [
+        "hyprland/workspaces",
+        "wireplumber",
+        "network"
+    ],
+    "modules-right": [
+        "clock",
+    ],
+    "clock": {
+        "interval": 60,
+        "format": "{:%A %d %B %Y   %R}",
+        "tooltip": false
+    },
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "9": "9",
+            "10": "10",
+            "active": "",
+            "default": ""
+        },
+        "persistent-workspaces": {
+            "DP-1": [
+                1,
+                2,
+                3,
+                4
+            ],
+            "HDMI-A-1": [
+                5,
+                6,
+                7,
+                8
+            ]
+        }
+    },
+    "wireplumber": {
+        "format": "{volume}% {icon}",
+        "format-muted": "Muted  ",
+        "on-click": "pavucontrol",
+        "max-volume": 100,
+        "scroll-step": 1,
+        "format-icons": {
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        }
+    },
+    "network": {
+        "format-ethernet": "󰈁",
+        "format-wifi": "{essid} {icon}",
+        "format-icons": [
+            "󰤯",
+            "󰤟",
+            "󰤢",
+            "󰤥",
+            "󰤨"
+        ],
+        "format-disconnected": "󰖪",
+        "tooltip-format-ethernet": "{ipaddr} via {gwaddr}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
+        "tooltip-format-disconnected": "Disconnected",
+        "max-length": 50
+    },
+    "custom/media": {
+        "format": "{icon} {text}",
+        "format-icons": {
+            "idle": "󰲑"
+        },
+        "escape": true,
+        "return-type": "json",
+        "max-length": 40,
+        "on-click": "playerctl play-pause",
+        "on-click-right": "playerctl stop",
+        "smooth-scrolling-threshold": 10, // This value was tested using a trackpad, it should be lowered if using a mouse.
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous",
+        "exec": "$HOME/.config/waybar/scripts/mediaplayer.py 2> /dev/null", // Script in resources/custom_modules folder
+        "exec-if": "exit 0"
+    }
+}

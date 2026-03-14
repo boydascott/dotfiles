@@ -1,0 +1,10 @@
+#################
+### AUTOSTART ###
+#################
+
+exec-once = awww-daemon
+exec-once = waybar
+exec-once = swaync
+exec-once = hyprctl dispatch dpms on
+exec-once=hyprctl dispatch workspace 1
+exec-once=exec-once = hypridle

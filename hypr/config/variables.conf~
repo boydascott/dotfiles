@@ -1,0 +1,9 @@
+#################
+### VARIABLES ###
+#################
+
+$terminal = kitty
+$fileManager = dolphin
+$menu = rofi -show drun
+$notif = swaync-client -t
+$logout = ~/.config/hypr/scripts/toggle-logout.sh
